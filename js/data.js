@@ -40,6 +40,9 @@ const I18N = {
     client: "Müşteri", year: "Yıl", tools: "Araçlar", type: "Tür",
     brief: "Brief", challenge: "Zorluk", goal: "Hedef", solution: "Çözüm",
     footer: "Tüm hakları saklıdır.",
+    skip: "İçeriğe geç", folio: "Portfolyo 2023–2026",
+    lb_label: "Görsel görüntüleyici", lb_close: "Kapat", lb_prev: "Önceki görsel", lb_next: "Sonraki görsel",
+    copy_fail: "Kopyalanamadı",
   },
   en: {
     nav_work: "Work", nav_about: "About", nav_contact: "Contact",
@@ -71,6 +74,9 @@ const I18N = {
     client: "Client", year: "Year", tools: "Tools", type: "Type",
     brief: "Brief", challenge: "Challenge", goal: "Goal", solution: "Solution",
     footer: "All rights reserved.",
+    skip: "Skip to content", folio: "Portfolio 2023–2026",
+    lb_label: "Image viewer", lb_close: "Close", lb_prev: "Previous image", lb_next: "Next image",
+    copy_fail: "Couldn't copy",
   },
 };
 

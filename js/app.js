@@ -51,25 +51,25 @@
         </a>
       </li>`).join("");
     const wall = posters.images.map((im, i) => `
-      <figure class="hwall-item" data-lb="afisler" data-i="${i}" data-cursor="${esc(t("view"))}">
+      <figure class="hwall-item" data-lb="afisler" data-i="${i}" data-cursor="${esc(t("view"))}" tabindex="0" role="button" aria-label="${esc(t("view"))}: ${esc(tx(im.cap))}">
         <img src="${img(im.img, true)}" alt="${esc(tx(im.cap))}" ${dims(im.img)}>
         <figcaption>${esc(tx(im.cap))}</figcaption>
       </figure>`).join("");
     return `
     <section class="hero">
-      <div class="hero-top mono"><span>${esc(t("role"))}</span><span lang="en">Portfolio © 2023—2026</span></div>
+      <div class="hero-top mono"><span>${esc(t("folio"))}</span><span>${esc(t("location").split(" — ")[0])}</span></div>
       <div class="floaters">
         <div class="floater" data-depth="1.2"><img src="${img("arka-bahce", true)}" alt=""></div>
         <div class="floater" data-depth="-0.9"><img src="${img("afis-pastirma", true)}" alt=""></div>
         <div class="floater" data-depth="0.6"><img src="${img("ill-wukong", true)}" alt=""></div>
         <div class="floater" data-depth="-1.4"><img src="${img("cowboy-bebop", true)}" alt=""></div>
       </div>
-      <div class="hero-word display" lang="en">
-        <span class="line"><span>Port</span></span>
-        <span class="line"><span>folio</span></span>
-      </div>
+      <h1 class="hero-word display" lang="tr" aria-label="Mehmet Akif Gökdemir">
+        <span class="line" aria-hidden="true"><span>Akif</span></span>
+        <span class="line" aria-hidden="true"><span>Gökdemir</span></span>
+      </h1>
       <div class="hero-foot">
-        <h1>Mehmet Akif Gökdemir<small>${esc(t("hero_sub"))}</small></h1>
+        <p class="hero-role">${esc(t("role"))}<small>${esc(t("hero_sub"))}</small></p>
         <div class="scroll-hint mono"><i></i>${esc(t("hero_scroll"))}</div>
       </div>
     </section>
@@ -138,7 +138,7 @@
         <figcaption class="mono"><span>${lang === "tr" ? "Hareketli kapak" : "Motion cover"}</span><span>${pad(0)}</span></figcaption></figure>`;
     }
     items += p.images.map((im, k) => `
-      <figure class="g-item ${cls(k)} reveal-img" data-lb="${p.slug}" data-i="${k}" data-cursor="${esc(t("view"))}">
+      <figure class="g-item ${cls(k)} reveal-img" data-lb="${p.slug}" data-i="${k}" data-cursor="${esc(t("view"))}" tabindex="0" role="button" aria-label="${esc(t("view"))}: ${esc(tx(im.cap))}">
         <div class="frame"><img src="${img(im.img)}" alt="${esc(tx(im.cap))}" loading="lazy" class="${im.pixel ? "pixel" : ""}" ${dims(im.img)}></div>
         <figcaption class="mono"><span>${esc(tx(im.cap))}</span><span>${pad(k + 1)}</span></figcaption>
       </figure>`).join("");
@@ -300,36 +300,57 @@
   let lbList = [], lbI = 0;
   const lbShow = () => {
     const it = lbList[lbI];
-    lbImg.src = img(it.img); lbImg.className = it.pixel ? "pixel" : "";
+    lbImg.src = img(it.img); lbImg.className = it.pixel ? "pixel" : ""; lbImg.alt = tx(it.cap);
     lbCap.textContent = `${pad(lbI + 1)} / ${pad(lbList.length)} — ${tx(it.cap)}`;
     gsap.fromTo(lbImg, { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.45, ease });
   };
+  let lbReturn = null;
   const lbOpen = (slug, i) => {
     lbList = PROJECTS.find((p) => p.slug === slug).images; lbI = i;
+    lbReturn = document.activeElement;
     lb.classList.add("on"); lb.setAttribute("aria-hidden", "false"); lenis && lenis.stop(); lbShow();
+    $(".lb-close").focus();
   };
-  const lbClose = () => { lb.classList.remove("on"); lb.setAttribute("aria-hidden", "true"); lenis && lenis.start(); };
+  const lbClose = () => {
+    lb.classList.remove("on"); lb.setAttribute("aria-hidden", "true"); lenis && lenis.start();
+    lbReturn && lbReturn.focus && lbReturn.focus({ preventScroll: true });
+  };
   const lbStep = (d) => { lbI = (lbI + d + lbList.length) % lbList.length; lbShow(); };
   $(".lb-close").onclick = lbClose; $(".lb-prev").onclick = () => lbStep(-1); $(".lb-next").onclick = () => lbStep(1);
   lb.addEventListener("click", (e) => { if (e.target === lb) lbClose(); });
   addEventListener("keydown", (e) => {
-    if (!lb.classList.contains("on")) return;
+    if (!lb.classList.contains("on")) {
+      // klavyeyle gorsel acma (Enter / Bosluk)
+      const f = (e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest("[data-lb]");
+      if (f) { e.preventDefault(); lbOpen(f.dataset.lb, +f.dataset.i); }
+      return;
+    }
     if (e.key === "Escape") lbClose(); if (e.key === "ArrowRight") lbStep(1); if (e.key === "ArrowLeft") lbStep(-1);
+    if (e.key === "Tab") { // odak pencere icinde kalsin
+      const bs = $$("button", lb), i = bs.indexOf(document.activeElement);
+      e.preventDefault(); bs[(i + (e.shiftKey ? -1 : 1) + bs.length) % bs.length].focus();
+    }
   });
+  // icerige gec baglantisi (hash yonlendirmesini tetiklemeden)
+  $(".skip").addEventListener("click", (e) => { e.preventDefault(); app.focus(); });
   app.addEventListener("click", (e) => {
     const f = e.target.closest("[data-lb]");
     if (f) lbOpen(f.dataset.lb, +f.dataset.i);
     const cp = e.target.closest("#copy");
     if (cp) {
-      navigator.clipboard && navigator.clipboard.writeText(SITE.email);
-      cp.textContent = t("copied"); setTimeout(() => (cp.textContent = t("copy")), 1600);
+      const say = (k) => { cp.textContent = t(k); setTimeout(() => (cp.textContent = t("copy")), 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(SITE.email).then(() => say("copied"), () => say("copy_fail"));
+      else say("copy_fail");
     }
   });
 
   /* ---------- yonlendirme ---------- */
   let first = true;
   function route(keepScroll) {
-    const h = location.hash || "#/";
+    let h = location.hash || "#/";
+    // bilinmeyen proje adresi: sessizce en uste degil, is listesine git
+    const bad = h.match(/^#\/is\/([\w-]+)/);
+    if (bad && !PROJECTS.some((x) => x.slug === bad[1])) { h = "#/#works"; history.replaceState(null, "", h); }
     const m = h.match(/^#\/is\/([\w-]+)/);
     const anchor = (h.match(/^#\/#(\w+)/) || [])[1];
     const p = m && PROJECTS.find((x) => x.slug === m[1]);
@@ -338,6 +359,8 @@
     document.documentElement.lang = lang;
     $$("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
     $$(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
+    lb.setAttribute("aria-label", t("lb_label"));
+    [["lb-close", "lb_close"], ["lb-prev", "lb_prev"], ["lb-next", "lb_next"]].forEach(([c, k]) => $("." + c).setAttribute("aria-label", t(k)));
 
     app.innerHTML = p ? projectHTML(p) : homeHTML();
     document.title = p ? `${tx(p.title)} — Mehmet Akif Gökdemir` : `Mehmet Akif Gökdemir — ${t("role")}`;
@@ -364,10 +387,10 @@
     busy = true;
     gsap.timeline({ onComplete: () => (busy = false) })
       .set(wipe, { transformOrigin: "bottom" })
-      .to(wipe, { scaleY: 1, duration: 0.55, ease: "power4.inOut" })
+      .to(wipe, { scaleY: 1, duration: 0.32, ease: "power3.in" })
       .add(() => route())
       .set(wipe, { transformOrigin: "top" })
-      .to(wipe, { scaleY: 0, duration: 0.65, ease: "power4.inOut" }, "+=0.05");
+      .to(wipe, { scaleY: 0, duration: 0.4, ease: "power3.out" });
   });
 
   // dil degistirme
@@ -386,21 +409,29 @@
     const count = $("#count"), bar = $(".loader-bar i");
     const finish = () => {
       gsap.to(prog, {
-        v: 100, duration: 0.6, ease: "power2.out",
+        v: 100, duration: 0.3, ease: "power2.out", overwrite: true,
         onUpdate: () => { count.textContent = Math.round(prog.v); bar.style.width = prog.v + "%"; },
         onComplete: () => {
           gsap.timeline()
-            .to("#loader .loader-count, #loader .loader-name", { yPercent: -60, opacity: 0, duration: 0.6, ease: "power3.in" })
-            .to("#loader", { clipPath: "inset(0 0 100% 0)", duration: 0.9, ease: "power4.inOut" }, "-=0.15")
-            .add(() => { $("#loader").remove(); document.body.classList.remove("loading"); route(); }, "-=0.45");
+            .to("#loader .loader-count, #loader .loader-name", { yPercent: -60, opacity: 0, duration: 0.4, ease: "power3.in" })
+            .to("#loader", { clipPath: "inset(0 0 100% 0)", duration: 0.7, ease: "power4.inOut" }, "-=0.1")
+            .add(() => { $("#loader").remove(); document.body.classList.remove("loading"); route(); }, "-=0.35");
         },
       });
     };
-    if (reduce) { $("#loader").remove(); return route(); }
+    // ayni oturumda ikinci kez gelen ya da hareket azaltan ziyaretciye yukleyici gosterme
+    let seen = false;
+    try { seen = sessionStorage.getItem("seen") === "1"; sessionStorage.setItem("seen", "1"); } catch (e) {}
+    if (reduce || seen) { $("#loader").remove(); return route(); }
     document.body.classList.add("loading");
-    gsap.to(prog, { v: 70, duration: 1.6, ease: "power1.out", onUpdate: () => { count.textContent = Math.round(prog.v); bar.style.width = prog.v + "%"; } });
-    srcs.forEach((s) => { const im = new Image(); im.onload = im.onerror = () => { if (++done === srcs.length) setTimeout(finish, 900); }; im.src = s; });
-    setTimeout(() => done < srcs.length && finish(), 5000);
+    // sayac gercek yuklemeyi gosterir (sahte bekleme yok); tikla/tusa bas = atla
+    let ended = false;
+    const end = () => { if (!ended) { ended = true; finish(); } };
+    const step = () => { gsap.to(prog, { v: Math.max(prog.v, (done / srcs.length) * 90), duration: 0.3, onUpdate: () => { count.textContent = Math.round(prog.v); bar.style.width = prog.v + "%"; } }); };
+    srcs.forEach((s) => { const im = new Image(); im.onload = im.onerror = () => { done++; step(); if (done === srcs.length) end(); }; im.src = s; });
+    $("#loader").addEventListener("click", end);
+    addEventListener("keydown", end, { once: true });
+    setTimeout(end, 2500);
   }
   boot();
   addEventListener("load", () => ScrollTrigger.refresh());

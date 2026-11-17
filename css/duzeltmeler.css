@@ -1,0 +1,75 @@
+/* =========================================================
+   Duzeltmeler (2026-11-18) — impeccable elestirisine gore.
+   Geri almak icin index.html'deki duzeltmeler.css satirini sil.
+   ========================================================= */
+
+/* ---- 1. Tipografi: Turkce harflerin kirpilmamasi (P0) ---- */
+.display { line-height: .9; }
+/* Iki satirli basliklarda ust satirin S/C cengeli alt satirin I noktasina degmesin */
+.sec-head h2, .p-title, .contact h2, .hero-word { line-height: 1.04; }
+.sec-head > .mono { white-space: nowrap; }
+/* Maske kutularina ust/alt pay: I noktasi, S/C cengeli kesilmesin */
+.split .w,
+.hero-word .line,
+.contact h2 .line {
+  padding: .14em .06em .08em;
+  margin: -.14em -.06em -.08em;
+}
+.hero-word .line:nth-child(2),
+.contact h2 .line:nth-child(2) { margin-right: -.06em; }
+/* Iletisim basligi: "CALISALIM" ekrana sigsin */
+.contact h2 { font-size: clamp(52px, 11.5vw, 220px); }
+.contact h2 .line:nth-child(2) { padding-left: 7vw; }
+/* Dar ekranda uzun proje basliklari tasmasin */
+.p-title, .next .display, .sec-head h2 { overflow-wrap: break-word; }
+/* Kucuk mono yazilarda dogal harf araligi */
+.g-item figcaption, .hwall-item figcaption, .p-meta div b, .lb-cap { letter-spacing: .02em; }
+
+/* ---- 2. Yerlesim: once isim ve isler (P1) ---- */
+/* "GÖKDEMİR" ~6.9em genisliginde: 12.8vw her ekranda kenar boslugu icinde kalir */
+.hero-word { font-size: clamp(44px, 12.8vw, 280px); }
+.hero-role { margin: 0; font-size: clamp(18px, 1.8vw, 24px); font-weight: 600; font-variation-settings: "wdth" 100; letter-spacing: -.01em; line-height: 1.2; }
+.hero-role small { display: block; color: var(--dim); font-weight: 400; font-size: .72em; margin-top: 4px; }
+/* Masaustu is listesinde kucuk gorsel: hover'a gerek kalmadan isi gor */
+@media (min-width: 821px) {
+  .work a { grid-template-columns: 52px 112px 1fr auto 96px; }
+  .work .y { white-space: nowrap; }
+  /* Gorseller sag ustteki konum yazisinin ustune binmesin */
+  .floater:nth-child(2) { top: 21%; }
+  .work .thumb { display: block; order: 0; width: 112px; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg2); }
+  .work .num { order: -1; }
+  .work .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .work a:hover .thumb img { transform: scale(1.06); }
+}
+
+/* ---- 3. Saglamlastirma / erisilebilirlik (P1) ---- */
+/* Normal imlec geri; ozel imlec yalnizca "Gor" etiketi olarak gorunur */
+@media (hover: hover) and (pointer: fine) { body, a, button { cursor: auto; } a, button, [data-lb] { cursor: pointer; } }
+#cursor:not(.big) { opacity: 0; }
+/* Klavye odagi gorunsun */
+:focus-visible { outline: 2px solid var(--red2); outline-offset: 4px; }
+.contact :focus-visible { outline-color: var(--ink); }
+.hwall-item:focus-visible, .g-item:focus-visible { outline-offset: -2px; }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 120; background: var(--ink); color: var(--bg); padding: 10px 14px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; }
+.skip:focus { top: 12px; }
+/* Kirmizi uzerindeki kucuk yazi kontrasti (3.4:1 -> ~5:1) */
+.contact .mono { color: var(--ink); }
+/* Yuklenemeyen gorsel duzeni bozmasin */
+.hwall-item, .g-item .frame, .work .thumb { background: var(--bg2); }
+
+/* ---- 4. Mobil uyum (P2) ---- */
+@media (max-width: 820px) {
+  .nav { flex-wrap: wrap; row-gap: 10px; padding-top: 14px; padding-bottom: 12px;
+    mix-blend-mode: normal; background: rgba(13, 12, 12, .9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .nav nav { display: flex; order: 3; width: 100%; gap: 22px; }
+  .hero { min-height: 78svh; padding-top: 130px; }
+  .hero-top { top: 104px; }
+  .floater:nth-child(1) { top: 150px; }
+  .floater:nth-child(2) { top: 170px; }
+  .sec-head { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .hwall-pin { scroll-snap-type: x mandatory; }
+  .hwall-item { scroll-snap-align: start; }
+  .socials { flex-wrap: wrap; gap: 14px 24px; }
+  .socials a { padding: 8px 0; }
+  .contact h2 .line:nth-child(2) { padding-left: 0; }
+}

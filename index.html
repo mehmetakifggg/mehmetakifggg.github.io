@@ -13,8 +13,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/duzeltmeler.css">
 </head>
 <body>
+<a class="skip" href="#app" data-i18n="skip">İçeriğe geç</a>
 <div class="grain" aria-hidden="true"></div>
 
 <div id="loader" aria-hidden="true">
@@ -27,7 +29,7 @@
 <div id="preview" aria-hidden="true"><div class="preview-inner"></div></div>
 
 <header class="nav">
-  <a href="#/" class="logo" data-link>M.A.G<span>®</span></a>
+  <a href="#/" class="logo" data-link aria-label="Mehmet Akif Gökdemir">M.A.G</a>
   <nav>
     <a href="#/#works" data-link data-i18n="nav_work">İşler</a>
     <a href="#/#about" data-link data-i18n="nav_about">Hakkımda</a>
@@ -36,9 +38,9 @@
   <div class="lang"><button data-lang="tr" class="on">TR</button><i>/</i><button data-lang="en">EN</button></div>
 </header>
 
-<main id="app"></main>
+<main id="app" tabindex="-1"></main>
 
-<div id="lightbox" aria-hidden="true">
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Görsel" aria-hidden="true">
   <button class="lb-close" aria-label="Kapat">×</button>
   <button class="lb-prev" aria-label="Önceki">←</button>
   <img alt="">
