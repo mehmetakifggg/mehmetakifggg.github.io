@@ -1,59 +1,121 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mehmet Akif Gökdemir — Görsel İletişim Tasarımcısı</title>
-<meta name="description" content="Mehmet Akif Gökdemir — illüstrasyon, cover art, afiş ve karakter tasarımı portfolyosu. Visual communication designer portfolio.">
-<meta property="og:title" content="Mehmet Akif Gökdemir — Portfolio">
-<meta property="og:description" content="İllüstrasyon · Cover Art · Afiş · Karakter Tasarımı">
-<meta property="og:image" content="img/arka-bahce_k.webp">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23c4161c'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f2ede4' font-family='Arial Black'>A</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/duzeltmeler.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09030b">
+<title>Mehmet Akif Gökdemir — Portfolyo</title>
+<meta name="description" content="Mehmet Akif Gökdemir'in afiş, albüm kapağı, illüstrasyon, karakter ve arayüz tasarımları.">
+<meta property="og:image" content="img/afis-macbeth.webp">
+<link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin-ext-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="studio.css?v=16">
+
 </head>
-<body>
-<a class="skip" href="#app" data-i18n="skip">İçeriğe geç</a>
-<div class="grain" aria-hidden="true"></div>
-
-<div id="loader" aria-hidden="true">
-  <div class="loader-name"><span>Mehmet Akif</span><span>Gökdemir</span></div>
-  <div class="loader-count"><span id="count">0</span></div>
-  <div class="loader-bar"><i></i></div>
-</div>
-
-<div id="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
-<div id="preview" aria-hidden="true"><div class="preview-inner"></div></div>
-
-<header class="nav">
-  <a href="#/" class="logo" data-link aria-label="Mehmet Akif Gökdemir">M.A.G</a>
-  <nav>
-    <a href="#/#works" data-link data-i18n="nav_work">İşler</a>
-    <a href="#/#about" data-link data-i18n="nav_about">Hakkımda</a>
-    <a href="#/#contact" data-link data-i18n="nav_contact">İletişim</a>
-  </nav>
-  <div class="lang"><button data-lang="tr" class="on">TR</button><i>/</i><button data-lang="en">EN</button></div>
+<body id="top">
+<div id="trail" aria-hidden="true"></div>
+<header>
+ <a class="brand" href="#top" aria-label="MAG — Mehmet Akif Gökdemir">
+  <svg viewBox="0 0 104 36" fill="currentColor" aria-hidden="true">
+   <path d="M1 34V2h8l9 15 9-15h8v32h-8V16l-9 15-9-15v18Z"/>
+   <path fill-rule="evenodd" d="M35 34 49 2h9l14 32h-9l-2.5-6h-14l-2.5 6Zm14.3-13h8.4l-4.2-10Z"/>
+   <path d="M101 10 94 14a9.5 9.5 0 1 0-1 10h-9v-7h18v17h-7v-3a17 17 0 1 1 6-21Z"/>
+  </svg>
+ </a>
+ <nav><a href="#archive" data-t="nav_work"></a><a href="#bio" data-t="nav_about"></a><a href="#contact" data-t="nav_contact"></a></nav>
+ <div class="tools"><button id="lang">EN</button><a id="pdf" download>PDF ↓</a></div>
 </header>
-
-<main id="app" tabindex="-1"></main>
-
-<div id="lightbox" role="dialog" aria-modal="true" aria-label="Görsel" aria-hidden="true">
-  <button class="lb-close" aria-label="Kapat">×</button>
-  <button class="lb-prev" aria-label="Önceki">←</button>
-  <img alt="">
-  <button class="lb-next" aria-label="Sonraki">→</button>
-  <p class="lb-cap"></p>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-<script src="js/sizes.js"></script>
-<script src="js/data.js"></script>
-<script src="js/projects.js"></script>
-<script src="js/app.js"></script>
-</body>
-</html>
+<main>
+<section id="show">
+ <div class="mast">
+  <div class="meta"><span data-t="role"></span><span data-t="folio"></span></div>
+  <h1><svg viewBox="0 0 1500 167" preserveAspectRatio="none" role="img" aria-label="Mehmet Akif Gökdemir"><text x="0" y="155" textLength="1500" lengthAdjust="spacingAndGlyphs">MEHMET AKİF GÖKDEMİR</text></svg></h1>
+ </div>
+ <div id="stage" role="group"></div>
+ <div class="base"><div id="ticks" aria-hidden="true"></div><span class="meta" id="gesture"></span><button id="feature" aria-live="polite"></button><a class="meta" href="#archive" data-t="works_title"></a></div>
+</section>
+<section id="archive" aria-labelledby="works-label">
+ <div class="meta"><span>01 / 03</span><span id="works-label" data-t="works_title"></span></div>
+ <div id="filters" role="group"></div>
+ <div class="browse">
+  <a id="categories" href="#archive"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h6m4 0h8M3 17h11m4 0h3"/><circle cx="11" cy="6" r="2.5"/><circle cx="16" cy="17" r="2.5"/></svg></a>
+  <label class="jump"><select id="project-jump"></select></label>
+  <span id="total" role="status"></span>
+  <button id="discover"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+   <rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-linecap="round" stroke-width="2.8" d="M8 8h0m8 0h0m-4 4h0m-4 4h0m8 0h0"/>
+  </svg><span></span></button>
+ </div>
+ <div id="wall"></div>
+</section>
+<section id="bio" aria-labelledby="name">
+ <div class="meta"><span>02 / 03</span><span data-t="nav_about"></span></div>
+ <div class="profile">
+  <button id="portrait" aria-haspopup="dialog">
+   <img src="img/hakkimda.webp" width="933" height="1400" loading="lazy" alt="Mehmet Akif Gökdemir">
+   <span aria-hidden="true">⤢</span>
+  </button>
+  <div class="bio-copy">
+   <h2 id="name">Mehmet Akif<br>Gökdemir<span aria-hidden="true">✷</span></h2>
+   <div id="story"></div>
+   <details><summary data-t="skills_title"></summary><ul id="skills"></ul></details>
+   <details><summary data-t="tools_title"></summary><ul id="software"></ul></details>
+   <a class="book" download><span data-t="pdf_btn"></span> ↓</a>
+  </div>
+ </div>
+</section>
+<footer id="contact" aria-labelledby="hello">
+ <div class="meta"><span>03 / 03</span><span data-t="nav_contact"></span></div>
+ <div class="invitation">
+  <div>
+   <p class="availability" data-t="open_to"></p>
+   <h2 id="hello"></h2>
+  </div>
+  <a id="send">
+   <svg viewBox="0 0 300 300" aria-hidden="true">
+    <g id="globe" fill="none" stroke="currentColor" stroke-width="1.1" transform="rotate(-23 150 150)">
+     <circle cx="150" cy="150" r="113"/>
+     <ellipse cx="150" cy="150" rx="88" ry="113"/>
+     <ellipse cx="150" cy="150" rx="46" ry="113"/>
+     <path d="M150 37v226M37 150h226M53 92Q150 122 247 92M53 208Q150 178 247 208M84 59Q150 87 216 59M84 241Q150 213 216 241"/>
+    </g>
+    <ellipse cx="150" cy="150" rx="149" ry="53" transform="rotate(-23 150 150)" fill="none" stroke="currentColor" stroke-dasharray="4 5"/>
+    <g id="paper">
+     <path fill="#fff" d="M136 120 282 40 241 170 208 130 177 151 180 114Z"/>
+     <path fill="#b786a7" d="M180 114 282 40 203 124 177 151Z"/>
+     <path fill="#774062" d="m177 151 26-27 7 8Z"/>
+     <path fill="#f6e1ef" d="M203 124 282 40 241 170Z"/>
+    </g>
+   </svg>
+  </a>
+ </div>
+ <div class="address">
+  <a id="email"></a>
+  <button id="copy" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span data-t="copy"></span></button>
+ </div>
+ <div class="end"><span data-t="location"></span><a id="social" target="_blank" rel="noopener">Behance ↗</a><a href="#top">MAG ↑</a></div>
+</footer>
+</main>
+<dialog id="portrait-view" aria-label="Mehmet Akif Gökdemir">
+ <img src="img/hakkimda.webp" alt="Mehmet Akif Gökdemir" loading="lazy">
+ <form method="dialog"><button id="dismiss">×</button></form>
+</dialog>
+<dialog id="viewer" aria-labelledby="caption">
+ <div class="bar"><span id="counter"></span><span id="series"></span>
+  <button id="thumbnails" aria-controls="strip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h5v14H2zM10 5h5v14h-5zM18 5h4v14h-4z"/></svg></button>
+  <button id="info" aria-controls="details"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v2"/></svg><b></b></button><button id="close">×</button></div>
+ <div id="space">
+  <div id="surface"><img id="art" draggable="false" alt=""></div>
+  <aside id="details" hidden aria-labelledby="art-title">
+   <button id="sheet" aria-expanded="false"><i></i></button>
+   <div id="notes" tabindex="0"></div>
+  </aside>
+ </div>
+ <div id="strip" role="group" hidden></div>
+ <div class="bar"><span id="caption" aria-live="polite"></span><button id="minus">−</button><input id="magnify" type="range" min="100" max="500" value="100" step="1">
+  <button id="reset">100%</button><button id="plus">+</button></div>
+</dialog>
+<script src="data.js"></script>
+<script src="projects.js"></script>
+<script src="sizes.js"></script>
+<script src="studio.js?v=16"></script>
+</body></html>
