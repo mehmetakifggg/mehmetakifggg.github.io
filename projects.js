@@ -1,6 +1,32 @@
 const PROJECTS = [
   /* ==================== 01. GRAFİK TASARIM & AFİŞLER ==================== */
   {
+    slug: "kuresel-isinma",
+    group: "grafik",
+    title: { tr: "Küresel Isınma Farkındalık Sergisi", en: "Global Warming Awareness Exhibition" },
+    year: "2026",
+    cat: { tr: "Sergi afişleri", en: "Exhibition posters" },
+    cover: "too-simple",
+    venue: { tr: "Fırat Üniversitesi İletişim Fakültesi", en: "Faculty of Communication, Fırat University" },
+    opening: { tr: "20 Mayıs 2026", en: "20 May 2026" },
+    images: [
+      {
+        img: "too-simple", cap: "Too Simple?",
+        note: {
+          tr: "Küresel Isınma Farkındalık Sergisi için hazırladığım iki afişten ilkinde, yeşil çimlerin ortasında kuru otlar ve çatlamış toprak bir radyasyon simgesi oluşturuyor. Alttaki “Too Simple?” sorusu, bu küçük alandaki kuraklık izlerine yeniden bakmaya çağırıyor.",
+          en: "In the first of two posters I designed for the Global Warming Awareness Exhibition, dry grass and cracked earth form a radiation symbol against a green lawn. The question “Too Simple?” invites a second look at the signs of drought in this small patch of ground."
+        }
+      },
+      {
+        img: "yasam-eriyor", cap: { tr: "Yaşam Eriyor", en: "Life Is Melting" },
+        note: {
+          tr: "Küresel Isınma Farkındalık Sergisi için hazırladığım ikinci afişte, bir kutup ayısının siluetini plastik atıklarla doldurdum. Eriyen buzların ve plastik kirliliğinin izleri aynı bedende buluşuyor.",
+          en: "For my second poster for the Global Warming Awareness Exhibition, I filled the silhouette of a polar bear with plastic waste. The bear’s body brings two threats into view at once, melting sea ice and plastic pollution."
+        }
+      }
+    ]
+  },
+  {
     slug: "afisler",
     group: "grafik",
     title: { tr: "Afiş Seçkisi", en: "Poster Selection" },

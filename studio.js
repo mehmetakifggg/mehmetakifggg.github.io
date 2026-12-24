@@ -5,7 +5,7 @@ const pick=['afis-macbeth','arka-bahce','afis-cat-on-mars','ill-miqella','kapak-
 const featured=pick.map(key=>works.find(w=>w.img===key)).filter(Boolean);
 const src=w=>'img/'+w.img+'.webp';
 // Only the gallery uses responsive sources. Inspection always uses the original.
-const previews={"afis-walle": 600, "afis-pastirma": 643, "etut-manga-2": 900, "afis-evo-gospoda": 630, "kapak-turk-edebiyati": 900, "cowboy-bebop": 900, "web-1": 900, "nat-uzum": 900, "nat-nar": 636, "ill-wukong": 589, "afis-seninle": 630, "web-3": 900, "kapak-her-1": 900, "kapak-biz-sen-ben": 900, "etut-manga-1": 506, "arka-bahce-alt": 900, "ill-instagram": 900, "web-4": 900, "afis-macbeth": 636, "afis-cat-on-mars": 630, "cowboy-bebop-cd": 900, "afis-distorsiyon": 630, "kapak-corp": 900, "kapak-her-2": 900, "ill-miqella": 900, "arka-bahce": 900, "afis-gozler": 630, "web-2": 900, "nat-elma": 636, "ill-kesis-pixel": 1280, "nat-limon": 900, "nat-patlican": 900};
+const previews={"too-simple":650,"yasam-eriyor":650,"afis-walle": 600, "afis-pastirma": 643, "etut-manga-2": 900, "afis-evo-gospoda": 630, "kapak-turk-edebiyati": 900, "cowboy-bebop": 900, "web-1": 900, "nat-uzum": 900, "nat-nar": 636, "ill-wukong": 589, "afis-seninle": 630, "web-3": 900, "kapak-her-1": 900, "kapak-biz-sen-ben": 900, "etut-manga-1": 506, "arka-bahce-alt": 900, "ill-instagram": 900, "web-4": 900, "afis-macbeth": 636, "afis-cat-on-mars": 630, "cowboy-bebop-cd": 900, "afis-distorsiyon": 630, "kapak-corp": 900, "kapak-her-2": 900, "ill-miqella": 900, "arka-bahce": 900, "afis-gozler": 630, "web-2": 900, "nat-elma": 636, "ill-kesis-pixel": 1280, "nat-limon": 900, "nat-patlican": 900};
 function gallerySource(image,w,slot){
   const small=previews[w.img],full=SIZES[w.img][0];
   if(small && small<full){
@@ -194,6 +194,7 @@ const wall=$('wall'),jump=$('project-jump'),strip=$('strip');
 const tiles=new Map();
 let lastPick=null;
 function labelFor(w){
+  if(w.note)return local(w.cap);
   const project=local(w.p.title);
   if(w.img===w.p.cover && w.p.images.length===2)return project;
   return local(w.cap);
@@ -406,6 +407,7 @@ thumbs.onclick=()=>{
   syncStrip(0);
 };
 function artworkNote(w){
+  if(w.note)return local(w.note);
   const notes={
     'afis-macbeth':t('William Shakespeare’in Macbeth oyunu için tiyatro afişi. Açık mavi zemindeki kırmızı el izleri bir kurukafa oluşturuyor. Eğik başlık, alttaki koyu alana doğru uzanıyor.','Theatre poster for William Shakespeare’s Macbeth. Red handprints form a skull against pale blue, with the slanted title extending into the darker area below.'),
     'ill-wukong':t('Wukong’un siyah beyaz portresinde yüz sola dönük. Saç ve kürkteki ince beyaz çizgiler, koyu zırhın kıvrımlarından ayrılıyor.','In this monochrome portrait, Wukong faces left. Fine white strokes in the hair and fur stand out against the curves of the dark armour.'),
@@ -437,7 +439,10 @@ function paint(origin,step=0){
   line('h2',local(w.cap)).id='art-title';
   line('p',artworkNote(w));
   const facts=line('dl','');
-  for(const [label,value] of [[dict.client,local(p.client)],[dict.tools,p.tools],[t('Boyut','Dimensions'),SIZES[w.img].join(' × ')+' px']]){
+  const metadata=p.venue
+    ? [[t('Yer','Venue'),local(p.venue)],[t('Açılış','Opening'),local(p.opening)]]
+    : [[dict.client,local(p.client)],[dict.tools,p.tools]];
+  for(const [label,value] of [...metadata,[t('Boyut','Dimensions'),SIZES[w.img].join(' × ')+' px']]){
     const dt=document.createElement('dt'),dd=document.createElement('dd');
     dt.textContent=label;dd.textContent=value;facts.append(dt,dd);
   }
