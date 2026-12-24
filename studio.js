@@ -1,7 +1,7 @@
 (function studio(){
 const $=id=>document.getElementById(id);
 const works=PROJECTS.flatMap(p=>p.images.map(item=>({...item,p})));
-const pick=['afis-macbeth','arka-bahce','afis-cat-on-mars','ill-miqella','kapak-corp','nat-nar','afis-cam-tipografi','afis-gozler','cowboy-bebop','ill-wukong','afis-evo-gospoda','kapak-biz-sen-ben'];
+const pick=['afis-macbeth','too-simple','yasam-eriyor','arka-bahce','afis-cat-on-mars','ill-miqella','kapak-corp','nat-nar','afis-cam-tipografi','afis-gozler','cowboy-bebop','ill-wukong','afis-evo-gospoda','kapak-biz-sen-ben'];
 const featured=pick.map(key=>works.find(w=>w.img===key)).filter(Boolean);
 const src=w=>'img/'+w.img+'.webp';
 // Only the gallery uses responsive sources. Inspection always uses the original.
@@ -105,7 +105,7 @@ function go(n){
   const changed=$('feature').dataset.slide!==String(idx);
   if(changed)ticks.forEach((tick,i)=>tick.classList.toggle('active',i===idx));
   $('feature').dataset.slide=idx;
-  $('feature').replaceChildren(k,w.p.images[0].img===w.img&&w.p.images.length===2?local(w.p.title):local(w.cap).split(' — ')[0]);
+  $('feature').replaceChildren(k,labelFor(w).split(' — ')[0]);
   if(changed)transition($('feature'),{opacity:.3,transform:'translateY(7px)'},240);
   if(motion.matches){phase=focus;renderStage()}
   else if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}
