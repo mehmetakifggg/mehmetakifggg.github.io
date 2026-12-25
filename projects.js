@@ -229,6 +229,48 @@ const PROJECTS = [
 
   /* ==================== 03. EKSTRA & DİJİTAL TASARIMLAR ==================== */
   {
+    slug: "drtusiyer",
+    group: "ekstra",
+    title: "DrTUSiyer",
+    year: "2026",
+    role: { tr: "Arayüz tasarımı ve sanat yönetimi", en: "UI/UX design and art direction" },
+    tools: "ChatGPT, Claude Code",
+    cat: { tr: "Web ve mobil arayüz tasarımı", en: "Web and mobile UI design" },
+    url: "https://drtusiyer.com/",
+    cover: "drtusiyer-kapak",
+    lead: {
+      tr: "Tıpta uzmanlık sınavına hazırlananların kullandığı DrTUSiyer’in arayüzünü yeniden tasarladım. Tıp atlaslarındaki gravürleri referans aldım. Ana ekranda beyin, anatomi bölümünde kafatası çizimi öğrencinin hangi bölümde olduğunu gösteriyor.",
+      en: "I redesigned DrTUSiyer, a study platform for medical specialty exams in Türkiye. I drew on the engravings in medical atlases, using a brain on the dashboard and a skull in anatomy to help students recognise each section."
+    },
+    case: {
+      tr: {
+        brief: "Öğrencilerin alıştığı kart ve deneme düzenini koruyarak masaüstü ve mobil arayüzleri yenilemek.",
+        challenge: "Günlük tekrarlar, branşlar ve çalışma istatistikleri aynı ekranda yer alıyor. Öğrencinin nereden devam edeceğini ilk bakışta görebilmesi gerekiyordu.",
+        solution: "Bekleyen kart sayısıyla “Tekrara başla” düğmesini aynı alanda topladım. Açık temada koyu yeşille, koyu temada nane yeşiliyle aynı eylemi vurguladım. Teknik uygulamada Claude Code kullanıldı."
+      },
+      en: {
+        brief: "Update the desktop and mobile interfaces while preserving familiar flashcard and practice exam routines.",
+        challenge: "Daily reviews, subjects and study statistics share a single screen. Students needed to see where to resume at a glance.",
+        solution: "I grouped the number of cards due with the review button. Deep green in the light theme and mint in the dark theme highlight the same action. Claude Code was used for implementation."
+      }
+    },
+    images: [
+      { img: "drtusiyer-kapak", cap: "DrTUSiyer" },
+      { img: "drtusiyer-mobil", cap: { tr: "DrTUSiyer — Mobil", en: "DrTUSiyer — Mobile" },
+        note: {
+          tr: "Anatomi ekranında konuya ait kartları, çıkmış soruları ve kısa notları ayrı alanlara böldüm. Deneme sonucunda neti merkeze yerleştirip hemen altına yanlışları inceleme seçeneğini ekledim.",
+          en: "On the anatomy screen, I separated flashcards, past exam questions and short notes. On the results screen, I centred the score in the chart and placed the option to review mistakes just below it."
+        }
+      },
+      { img: "drtusiyer-panel", cap: { tr: "DrTUSiyer — Çalışma paneli", en: "DrTUSiyer — Study dashboard" },
+        note: {
+          tr: "Panelin üst bölümünü günlük tekrara ayırdım. Altında öğrencinin branşlardaki ilerlemesini ve son yedi günlük çalışma süresini bir arada görebileceği bir düzen kurdum.",
+          en: "I reserved the top of the dashboard for daily review. Below it, students can see their progress by subject alongside a chart of the past seven days of study."
+        }
+      }
+    ]
+  },
+  {
     slug: "stanczyk",
     group: "ekstra",
     title: "STANCZYK",

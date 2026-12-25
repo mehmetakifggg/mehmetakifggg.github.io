@@ -1,11 +1,11 @@
 (function studio(){
 const $=id=>document.getElementById(id);
 const works=PROJECTS.flatMap(p=>p.images.map(item=>({...item,p})));
-const pick=['afis-macbeth','too-simple','yasam-eriyor','arka-bahce','afis-cat-on-mars','ill-miqella','kapak-corp','nat-nar','afis-cam-tipografi','afis-gozler','cowboy-bebop','ill-wukong','afis-evo-gospoda','kapak-biz-sen-ben'];
+const pick=['afis-macbeth','too-simple','yasam-eriyor','drtusiyer-kapak','arka-bahce','afis-cat-on-mars','ill-miqella','kapak-corp','nat-nar','afis-cam-tipografi','afis-gozler','cowboy-bebop','ill-wukong','afis-evo-gospoda','kapak-biz-sen-ben'];
 const featured=pick.map(key=>works.find(w=>w.img===key)).filter(Boolean);
 const src=w=>'img/'+w.img+'.webp';
 // Only the gallery uses responsive sources. Inspection always uses the original.
-const previews={"too-simple":650,"yasam-eriyor":650,"afis-walle": 600, "afis-pastirma": 643, "etut-manga-2": 900, "afis-evo-gospoda": 630, "kapak-turk-edebiyati": 900, "cowboy-bebop": 900, "web-1": 900, "nat-uzum": 900, "nat-nar": 636, "ill-wukong": 589, "afis-seninle": 630, "web-3": 900, "kapak-her-1": 900, "kapak-biz-sen-ben": 900, "etut-manga-1": 506, "arka-bahce-alt": 900, "ill-instagram": 900, "web-4": 900, "afis-macbeth": 636, "afis-cat-on-mars": 630, "cowboy-bebop-cd": 900, "afis-distorsiyon": 630, "kapak-corp": 900, "kapak-her-2": 900, "ill-miqella": 900, "arka-bahce": 900, "afis-gozler": 630, "web-2": 900, "nat-elma": 636, "ill-kesis-pixel": 1280, "nat-limon": 900, "nat-patlican": 900};
+const previews={"drtusiyer-kapak":640,"drtusiyer-mobil":640,"drtusiyer-panel":900,"too-simple":650,"yasam-eriyor":650,"afis-walle": 600, "afis-pastirma": 643, "etut-manga-2": 900, "afis-evo-gospoda": 630, "kapak-turk-edebiyati": 900, "cowboy-bebop": 900, "web-1": 900, "nat-uzum": 900, "nat-nar": 636, "ill-wukong": 589, "afis-seninle": 630, "web-3": 900, "kapak-her-1": 900, "kapak-biz-sen-ben": 900, "etut-manga-1": 506, "arka-bahce-alt": 900, "ill-instagram": 900, "web-4": 900, "afis-macbeth": 636, "afis-cat-on-mars": 630, "cowboy-bebop-cd": 900, "afis-distorsiyon": 630, "kapak-corp": 900, "kapak-her-2": 900, "ill-miqella": 900, "arka-bahce": 900, "afis-gozler": 630, "web-2": 900, "nat-elma": 636, "ill-kesis-pixel": 1280, "nat-limon": 900, "nat-patlican": 900};
 function gallerySource(image,w,slot){
   const small=previews[w.img],full=SIZES[w.img][0];
   if(small && small<full){
@@ -112,6 +112,12 @@ function go(n){
 }
 function showFeature(){
   const i=wrap(focus,size);
+  const current=featured[i];
+  if(current.p.slug==='drtusiyer'){
+    const projectWorks=works.filter(w=>w.p===current.p);
+    openArt(projectWorks,projectWorks.indexOf(current),slides[i].firstElementChild);
+    return;
+  }
   openArt(featured,i,slides[i].firstElementChild);
 }
 $('feature').onclick=showFeature;
@@ -260,6 +266,7 @@ $('discover').onclick=()=>{
   openArt(list,list.indexOf(lastPick));
 };
 function archive(){
+  const previousProject=jump.value;
   $('filters').replaceChildren();
   $('filters').ariaLabel=t('Kategoriler','Categories');
   const discover=$('discover').querySelector('span');
@@ -279,6 +286,10 @@ function archive(){
   tiles.clear();wall.replaceChildren();
   works.forEach(makeTile);
   selectGroup(group,false);
+  if(previousProject){
+    jump.value=previousProject;
+    filterWorks(false);
+  }
 }
 
 function buildStrip(){
@@ -441,10 +452,16 @@ function paint(origin,step=0){
   const facts=line('dl','');
   const metadata=p.venue
     ? [[t('Yer','Venue'),local(p.venue)],[t('Açılış','Opening'),local(p.opening)]]
-    : [[dict.client,local(p.client)],[dict.tools,p.tools]];
+    : [p.role ? [t('Rolüm','My role'),local(p.role)] : [dict.client,local(p.client)],[dict.tools,p.tools]];
   for(const [label,value] of [...metadata,[t('Boyut','Dimensions'),SIZES[w.img].join(' × ')+' px']]){
     const dt=document.createElement('dt'),dd=document.createElement('dd');
     dt.textContent=label;dd.textContent=value;facts.append(dt,dd);
+  }
+  if(p.url){
+    const link=document.createElement('a');
+    link.href=p.url;link.target='_blank';link.rel='noopener noreferrer';
+    link.textContent=t('Siteyi ziyaret et','Visit website')+' ↗';
+    line('p','').append(link);
   }
   if(p.case)for(const [key,value] of Object.entries(p.case[lang])){
     const part=line('details',''),summary=document.createElement('summary'),body=document.createElement('p');
@@ -632,4 +649,15 @@ $('copy').onclick=async()=>{
   },2300);
 };
 translate();
+// A project link opens the existing filtered archive, also when shared directly.
+function showProjectFromHash(){
+  const project=PROJECTS.find(p=>location.hash==='#proje/'+p.slug);
+  if(!project)return;
+  selectGroup(project.group,false);
+  jump.value=project.slug;
+  filterWorks(false);
+  $('archive').scrollIntoView({behavior:'instant'});
+}
+window.addEventListener('hashchange',showProjectFromHash);
+showProjectFromHash();
 })();
